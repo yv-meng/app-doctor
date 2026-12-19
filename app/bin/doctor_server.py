@@ -6,8 +6,10 @@ import json
 import os
 import re
 import socketserver
+import threading
 import time
 import urllib.parse
+import urllib.request
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 
@@ -21,6 +23,9 @@ PLACEHOLDERS = ("__APP_ID__", "__APP_NAME__", "__UPSTREAM__", "__ADAPTER__")
 
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 AUDIT_PATH = DATA_DIR / "audit.log"
+CONFIG_PATH = DATA_DIR / "config.json"
+HISTORY_PATH = DATA_DIR / "history.json"
+SCHEDULER_LAST = {"ts": time.monotonic()}
 
 
 def audit(entry: dict) -> None:
@@ -38,6 +43,143 @@ def read_json(path: Path):
         return json.loads(path.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError):
         return None
+
+
+def load_config() -> dict:
+    cfg = {"notify_url": "", "webhook_token": "", "interval_minutes": 0, "history_limit": 50}
+    stored = read_json(CONFIG_PATH)
+    if isinstance(stored, dict):
+        for key in list(cfg):
+            if key in stored:
+                cfg[key] = stored[key]
+    if not isinstance(cfg.get("notify_url"), str):
+        cfg["notify_url"] = ""
+    if not isinstance(cfg.get("webhook_token"), str):
+        cfg["webhook_token"] = ""
+    try:
+        cfg["interval_minutes"] = min(1440, max(0, int(cfg.get("interval_minutes") or 0)))
+    except (TypeError, ValueError):
+        cfg["interval_minutes"] = 0
+    try:
+        cfg["history_limit"] = min(200, max(10, int(cfg.get("history_limit") or 50)))
+    except (TypeError, ValueError):
+        cfg["history_limit"] = 50
+    return cfg
+
+
+def save_config(cfg: dict) -> None:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    CONFIG_PATH.write_text(json.dumps(cfg, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def load_history() -> list:
+    data = read_json(HISTORY_PATH)
+    return data if isinstance(data, list) else []
+
+
+def snapshot(report: dict) -> dict:
+    return {
+        "ts": report["generated_at"],
+        "apps": report["summary"]["apps"],
+        "fails": report["summary"]["fails"],
+        "warns": report["summary"]["warns"],
+        "average_score": report["summary"]["average_score"],
+        "scores": {str(app.get("app_id")): app.get("score", 0) for app in report.get("apps") or []},
+    }
+
+
+def record_history(report: dict) -> tuple:
+    cfg = load_config()
+    history = load_history()
+    prev = history[-1] if history else None
+    history.append(snapshot(report))
+    history = history[-int(cfg["history_limit"]):]
+    try:
+        HISTORY_PATH.write_text(json.dumps(history, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except OSError:
+        pass
+    return prev, history[-1]
+
+
+def compute_diff(prev, report: dict) -> dict:
+    cur = snapshot(report)
+    if not prev:
+        return {"first_run": True, "fails_delta": 0, "average_delta": 0.0, "warns_delta": 0, "regressed": []}
+    prev_scores = prev.get("scores") if isinstance(prev.get("scores"), dict) else {}
+    regressed = []
+    for aid, score in cur["scores"].items():
+        before = prev_scores.get(aid)
+        if isinstance(before, (int, float)) and score < before:
+            regressed.append({"app_id": aid, "before": before, "after": score})
+    regressed.sort(key=lambda r: r["after"] - r["before"])
+    return {
+        "first_run": False,
+        "fails_delta": cur["fails"] - int(prev.get("fails") or 0),
+        "warns_delta": cur["warns"] - int(prev.get("warns") or 0),
+        "average_delta": round(cur["average_score"] - float(prev.get("average_score") or 0), 1),
+        "regressed": regressed,
+    }
+
+
+def should_alert(diff: dict) -> bool:
+    if not diff or diff.get("first_run"):
+        return False
+    return bool(diff.get("regressed")) or int(diff.get("fails_delta") or 0) > 0 or float(diff.get("average_delta") or 0) < 0
+
+
+def send_notify(report: dict, diff: dict, cfg: dict, event: str = "doctor-regression") -> dict:
+    url = str(cfg.get("notify_url") or "").strip()
+    if not url:
+        return {"ok": True, "notified": False, "reason": "notify_url_not_configured"}
+    payload = {
+        "source": "app-doctor",
+        "event": event,
+        "generated_at": report["generated_at"],
+        "summary": report["summary"],
+        "diff": diff,
+        "regressed": diff.get("regressed") or [],
+    }
+    headers = {"Content-Type": "application/json", "User-Agent": "tos-app-doctor/1.0.3"}
+    if cfg.get("webhook_token"):
+        headers["X-Webhook-Token"] = str(cfg["webhook_token"])
+    try:
+        req = urllib.request.Request(url, data=json.dumps(payload, ensure_ascii=False).encode("utf-8"), headers=headers, method="POST")
+        with urllib.request.urlopen(req, timeout=5) as resp:
+            return {"ok": True, "notified": True, "status": resp.status, "regressed": len(diff.get("regressed") or [])}
+    except Exception as exc:  # noqa: BLE001
+        return {"ok": False, "notified": False, "error": f"{type(exc).__name__}: {str(exc)[:160]}"}
+
+
+def scan_and_record() -> tuple:
+    report = scan_all()
+    prev, _entry = record_history(report)
+    diff = compute_diff(prev, report)
+    notify_result = None
+    cfg = load_config()
+    if should_alert(diff) and cfg.get("notify_url"):
+        notify_result = send_notify(report, diff, cfg, "doctor-regression")
+    report["diff"] = diff
+    report["notify"] = notify_result
+    return report, diff, notify_result
+
+
+def scheduler_loop(stop_event: threading.Event) -> None:
+    while not stop_event.wait(5.0):
+        try:
+            cfg = load_config()
+            interval = int(cfg.get("interval_minutes") or 0)
+            if interval <= 0:
+                continue
+            if time.monotonic() - SCHEDULER_LAST["ts"] < interval * 60:
+                continue
+            SCHEDULER_LAST["ts"] = time.monotonic()
+            report, diff, notify_result = scan_and_record()
+            audit({
+                "ts": report["generated_at"], "kind": "schedule_scan", "apps": report["summary"]["apps"],
+                "fails": report["summary"]["fails"], "alerted": bool(notify_result and notify_result.get("notified")),
+            })
+        except Exception:  # noqa: BLE001
+            continue
 
 
 def service_files(app_dir: Path) -> list[Path]:
@@ -238,7 +380,7 @@ def to_markdown(report: dict) -> str:
 
 
 class Handler(BaseHTTPRequestHandler):
-    server_version = "AppDoctor/1.0"
+    server_version = "AppDoctor/1.0.3"
     protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt, *args):  # noqa: A003
@@ -280,13 +422,69 @@ class Handler(BaseHTTPRequestHandler):
         if path.endswith("/api/health"):
             self._send(200, {"ok": True, "app": APP_ID, "root": str(SCAN_ROOT)})
         elif path.endswith("/api/scan"):
-            report = scan_all()
-            audit({"ts": report["generated_at"], "kind": "scan", "apps": report["summary"]["apps"]})
+            report, diff, notify_result = scan_and_record()
+            audit({
+                "ts": report["generated_at"], "kind": "scan", "apps": report["summary"]["apps"],
+                "fails": report["summary"]["fails"], "alerted": bool(notify_result and notify_result.get("notified")),
+            })
             self._send(200, report)
         elif path.endswith("/api/report"):
             report = scan_all()
             audit({"ts": report["generated_at"], "kind": "report", "apps": report["summary"]["apps"]})
             self._send(200, to_markdown(report), "text/markdown; charset=utf-8")
+        elif path.endswith("/api/history"):
+            query = urllib.parse.parse_qs(parsed.query)
+            try:
+                limit = min(200, max(1, int((query.get("limit") or ["20"])[0])))
+            except ValueError:
+                limit = 20
+            history = load_history()[-limit:]
+            self._send(200, {"entries": history})
+        elif path.endswith("/api/config"):
+            self._send(200, load_config())
+        else:
+            self._send(404, {"error": "not found"})
+
+    def do_POST(self):  # noqa: N802
+        parsed = urllib.parse.urlparse(self.path)
+        if not self._authorized():
+            self._send(401, {"error": "unauthorized"})
+            return
+        length = int(self.headers.get("Content-Length") or 0)
+        raw = self.rfile.read(length) if length else b""
+        if parsed.path.endswith("/api/config"):
+            try:
+                payload = json.loads(raw or b"{}")
+            except ValueError:
+                self._send(400, {"error": "invalid json"})
+                return
+            if not isinstance(payload, dict):
+                self._send(400, {"error": "payload must be object"})
+                return
+            cfg = load_config()
+            if "notify_url" in payload:
+                cfg["notify_url"] = str(payload.get("notify_url") or "")[:300]
+            if "webhook_token" in payload:
+                cfg["webhook_token"] = str(payload.get("webhook_token") or "")[:160]
+            for key, low, high in (("interval_minutes", 0, 1440), ("history_limit", 10, 200)):
+                if key in payload:
+                    try:
+                        cfg[key] = min(high, max(low, int(payload[key])))
+                    except (TypeError, ValueError):
+                        pass
+            save_config(cfg)
+            audit({"ts": time.strftime("%Y-%m-%dT%H:%M:%S%z"), "kind": "config", "interval_minutes": cfg["interval_minutes"]})
+            self._send(200, {"ok": True, "config": cfg})
+        elif parsed.path.endswith("/api/notify"):
+            report = scan_all()
+            prev, _entry = record_history(report)
+            diff = compute_diff(prev, report)
+            result = send_notify(report, diff, load_config(), "doctor-summary")
+            audit({
+                "ts": report["generated_at"], "kind": "notify", "notified": result.get("notified"),
+                "fails": report["summary"]["fails"],
+            })
+            self._send(200, result)
         else:
             self._send(404, {"error": "not found"})
 
@@ -308,12 +506,15 @@ def main() -> int:
         os.chmod(SOCKET_PATH, 0o660)
     except OSError:
         pass
+    stop_event = threading.Event()
+    threading.Thread(target=scheduler_loop, args=(stop_event,), daemon=True).start()
     print(f"{APP_ID} listening on {SOCKET_PATH}", flush=True)
     try:
         server.serve_forever()
     except KeyboardInterrupt:
         pass
     finally:
+        stop_event.set()
         server.server_close()
         try:
             os.unlink(SOCKET_PATH)

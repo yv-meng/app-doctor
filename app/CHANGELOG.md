@@ -1,5 +1,13 @@
 # app-doctor CHANGELOG
 
+## 1.0.3 (2026-12-20)
+
+- feat: scan history snapshots (`history.json`, retained per `history_limit`) + regression diff (score drops, fails delta, average delta)
+- feat: regression alerts to Notify Hub webhook (`doctor-regression`) with optional webhook token; manual `POST /api/notify` summary (`doctor-summary`)
+- feat: scheduled inspection thread (`interval_minutes`, 0=off) reusing scan+history+alert pipeline
+- feat: `GET /api/history`, `GET/POST /api/config`, `POST /api/notify`; UI adds trend table, notify button and config editor
+
+
 ## 1.0.2 (2026-12-19)
 
 - chore: point help/official to the dedicated repository https://github.com/yv-meng/app-doctor
