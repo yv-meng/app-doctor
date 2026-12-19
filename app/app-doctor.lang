@@ -1,0 +1,181 @@
+[zh-cn]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 占位符、端口范围与日志体积，输出评分与修复建议。"
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[zh-hk]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 占位符、端口范围与日志体积，输出评分与修复建议。"
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[en-us]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[fr-fr]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[de-de]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[it-it]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[es-es]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[hu-hu]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[ja-jp]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 占位符、端口范围与日志体积，输出评分与修复建议。"
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[ko-kr]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 占位符、端口范围与日志体积，输出评分与修复建议。"
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[pl-pl]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[ru-ru]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[tr-tr]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[pt-pt]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[cs-cz]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[da-dk]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[nl-nl]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[nb-no]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[sv-se]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[el-gr]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[ro-ro]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[th-th]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[vi-vn]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[id-id]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[ar-sa]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+
+[he-il]
+name = "App Doctor"
+auth = "Awa"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
+release_note = ""
+important = "只读扫描已安装应用的公开元数据，不修改任何文件"

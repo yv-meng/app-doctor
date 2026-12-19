@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Doctor</title>
+<style>
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, "Noto Sans SC", sans-serif; background: #0f172a; color: #e2e8f0; }
+  header { padding: 18px 22px; background: #111c33; border-bottom: 1px solid #1f2f4d; display: flex; justify-content: space-between; align-items: center; }
+  header h1 { margin: 0; font-size: 18px; }
+  header .badge { font-size: 12px; padding: 4px 10px; border-radius: 999px; background: #17351f; color: #7ee2a8; }
+  main { padding: 22px; display: grid; gap: 18px; max-width: 1200px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .card { background: #111c33; border: 1px solid #1f2f4d; border-radius: 12px; padding: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 13px; color: #93a7c4; letter-spacing: .04em; text-transform: uppercase; }
+  .stat { font-size: 26px; font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #1f2f4d; vertical-align: top; }
+  th { color: #93a7c4; }
+  .fail { color: #fca5a5; } .warn { color: #fcd34d; } .pass { color: #7ee2a8; }
+  .muted { color: #64748b; }
+  button { font: inherit; border-radius: 8px; border: 1px solid #1d4ed8; background: #1d4ed8; color: #fff; padding: 8px 12px; cursor: pointer; }
+  button.secondary { background: transparent; border-color: #2a3b5c; color: #93a7c4; }
+  code { background: #0b1526; padding: 2px 6px; border-radius: 6px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>App Doctor</h1>
+  <span class="badge" id="badge">就绪</span>
+</header>
+<main>
+  <section class="grid">
+    <div class="card"><h2>应用数</h2><div class="stat" id="apps">-</div></div>
+    <div class="card"><h2>Fail</h2><div class="stat fail" id="fails">-</div></div>
+    <div class="card"><h2>Warn</h2><div class="stat warn" id="warns">-</div></div>
+    <div class="card"><h2>平均分</h2><div class="stat" id="avg">-</div></div>
+  </section>
+  <section class="card">
+    <h2>操作</h2>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button id="scan">重新扫描</button>
+      <button class="secondary" id="export">导出 Markdown</button>
+      <span class="muted" id="meta"></span>
+    </div>
+  </section>
+  <section class="card">
+    <h2>应用评分</h2>
+    <table>
+      <thead><tr><th>应用</th><th>类型</th><th>版本</th><th>分数</th><th>Fail</th><th>Warn</th></tr></thead>
+      <tbody id="apps-body"></tbody>
+    </table>
+  </section>
+  <section class="card">
+    <h2>检查明细</h2>
+    <div id="details"></div>
+  </section>
+</main>
+<script>
+const APP_ID = "app-doctor";
+const PROXY = `/v2/proxy/${APP_ID}`;
+function getCookie(name) {
+  const prefix = encodeURIComponent(name) + "=";
+  return document.cookie.split(";").map(s => s.trim()).find(s => s.startsWith(prefix))?.slice(prefix.length) || "";
+}
+function authHeaders(extra = {}) {
+  const session = getCookie("TMSESSNAME");
+  const csrf = getCookie("X-Csrf-Token");
+  return { ...extra, "X-Csrf-Token": csrf, "Cookie": `TMSESSNAME=${session}; X-Csrf-Token=${csrf};` };
+}
+async function api(path) {
+  const response = await fetch(`${PROXY}${path}`, { credentials: "include", headers: authHeaders() });
+  if (response.status === 401) { location.href = "/"; throw new Error("unauthorized"); }
+  return response;
+}
+function levelClass(level) { return level === "fail" ? "fail" : level === "warn" ? "warn" : "pass"; }
+function render(report) {
+  const s = report.summary;
+  document.getElementById("apps").textContent = s.apps;
+  document.getElementById("fails").textContent = s.fails;
+  document.getElementById("warns").textContent = s.warns;
+  document.getElementById("avg").textContent = s.average_score;
+  document.getElementById("meta").textContent = `扫描根：${report.root} · ${report.generated_at}`;
+  const body = document.getElementById("apps-body");
+  body.innerHTML = "";
+  report.apps.forEach(app => {
+    const fails = app.checks.filter(c => c.level === "fail").length;
+    const warns = app.checks.filter(c => c.level === "warn").length;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><code>${app.app_id}</code></td><td>${app.type || ""}</td><td>${app.version || ""}</td>` +
+      `<td class="${app.score >= 90 ? "pass" : app.score >= 70 ? "warn" : "fail"}">${app.score}</td><td>${fails}</td><td>${warns}</td>`;
+    body.appendChild(tr);
+  });
+  const details = document.getElementById("details");
+  details.innerHTML = "";
+  report.apps.filter(app => app.checks.length).forEach(app => {
+    const box = document.createElement("div");
+    box.innerHTML = `<h3 style="font-size:14px;margin:14px 0 6px"><code>${app.app_id}</code></h3>` +
+      `<table><thead><tr><th>级别</th><th>检查</th><th>说明</th><th>建议</th></tr></thead><tbody>` +
+      app.checks.map(c => `<tr><td class="${levelClass(c.level)}">${c.level}</td><td><code>${c.id}</code></td><td>${c.message}</td><td class="muted">${c.hint || ""}</td></tr>`).join("") +
+      `</tbody></table>`;
+    details.appendChild(box);
+  });
+}
+async function scan() {
+  document.getElementById("badge").textContent = "扫描中…";
+  try {
+    const response = await api("/api/scan");
+    render(await response.json());
+    document.getElementById("badge").textContent = "完成";
+  } catch (err) {
+    document.getElementById("badge").textContent = "失败";
+    console.error(err);
+  }
+}
+document.getElementById("scan").onclick = scan;
+document.getElementById("export").onclick = async () => {
+  const response = await api("/api/report");
+  const text = await response.text();
+  const blob = new Blob([text], { type: "text/markdown" });
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(blob);
+  link.download = "app-doctor-report.md";
+  link.click();
+};
+scan();
+</script>
+</body>
+</html>

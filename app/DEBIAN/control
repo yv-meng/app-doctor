@@ -1,0 +1,9 @@
+Package: app-doctor
+Version: 1.0.1
+Section: utils
+Priority: optional
+Architecture: amd64
+Depends: python3 (>= 3.8), systemd
+Maintainer: Awa <wangzining074@gmail.com>
+Description: Runtime contract doctor for TOS applications
+ Read-only checks for socket mode, systemd hardening, webui bundle, ports and logs.

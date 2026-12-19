@@ -1,0 +1,22 @@
+[Unit]
+Description=App Doctor - runtime contract checks
+After=network.target
+
+[Service]
+Type=simple
+User=app-doctor
+Group=app-doctor
+ExecStart=/usr/local/app-doctor/bin/app-doctor
+Environment=DATA_DIR=/usr/local/app-doctor/data
+MemoryMax=256M
+CPUQuota=50%
+LimitNOFILE=65536
+LimitNPROC=128
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/usr/local/app-doctor/data /usr/local/app-doctor/logs /var/api -/tmp/api
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
