@@ -1,181 +1,156 @@
 [zh-cn]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 占位符、端口范围与日志体积，输出评分与修复建议。"
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 页面模板、端口范围与日志体积，输出评分与修复建议。"
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [zh-hk]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 占位符、端口范围与日志体积，输出评分与修复建议。"
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 页面模板、端口范围与日志体积，输出评分与修复建议。"
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [en-us]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [fr-fr]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [de-de]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [it-it]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [es-es]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [hu-hu]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [ja-jp]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 占位符、端口范围与日志体积，输出评分与修复建议。"
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 页面模板、端口范围与日志体积，输出评分与修复建议。"
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [ko-kr]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 占位符、端口范围与日志体积，输出评分与修复建议。"
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor：对已安装的 TOS 应用做运行时契约体检，检查 socket 权限、PrivateTmp、ReadWritePaths、User 一致性、webui 页面模板、端口范围与日志体积，输出评分与修复建议。"
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [pl-pl]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [ru-ru]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [tr-tr]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [pt-pt]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [cs-cz]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [da-dk]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [nl-nl]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [nb-no]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [sv-se]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [el-gr]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [ro-ro]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [th-th]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [vi-vn]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [id-id]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [ar-sa]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
-
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"
 [he-il]
 name = "App Doctor"
 auth = "Awa"
-descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui placeholders, port range and log size, with scores and fixes."
-release_note = ""
-important = "只读扫描已安装应用的公开元数据，不修改任何文件"
+descript = "App Doctor: runtime contract checks for installed TOS apps - socket mode, PrivateTmp, ReadWritePaths, user consistency, webui template checks, port range and log size, with scores and fixes."
+release_note = "Rectified per review comments: create service group and user in postinst so the service starts on a clean install."
+important = "只读扫描已安装应用的公开元数据，不修改任何文件 Privacy Policy: https://github.com/yv-meng/tos-privacy"

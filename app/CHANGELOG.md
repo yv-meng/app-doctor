@@ -1,3 +1,6 @@
+## 1.0.4
+- Rectified per review comments: create service group and user in postinst so the service starts on a clean install.
+
 # app-doctor CHANGELOG
 
 ## 1.0.3 (2026-12-20)

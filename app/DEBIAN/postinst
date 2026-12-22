@@ -1,5 +1,12 @@
 #!/bin/sh
 set -e
+# D18: platform clean install does not provision the service group/user; create them here
+if ! getent group app-doctor >/dev/null 2>&1; then
+  groupadd --system app-doctor 2>/dev/null || true
+fi
+if ! id -u app-doctor >/dev/null 2>&1; then
+  useradd --system --gid app-doctor --home-dir /usr/local/app-doctor --shell /usr/sbin/nologin app-doctor 2>/dev/null || true
+fi
 APP_ID=app-doctor
 APP_DIR=/usr/local/$APP_ID
 mkdir -p "$APP_DIR/data" "$APP_DIR/logs" /var/api 2>/dev/null || true

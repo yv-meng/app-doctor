@@ -35,3 +35,5 @@
 
 - 仅读取 755/644 的公开元数据；无权限的目录会跳过。
 - 不修改任何应用文件，不重启服务。
+
+Privacy Policy: https://github.com/yv-meng/tos-privacy
